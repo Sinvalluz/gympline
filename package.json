@@ -4,12 +4,12 @@
 	"description": "",
 	"scripts": {
 		"format": "biome format --write . && biome check --write .",
-		"dev:client": "pnpm --filter @gympline/client dev",
-		"build:client": "pnpm --filter @gympline/client build",
-		"preview:client": "pnpm --filter @gympline/client preview",
+		"dev:web": "pnpm --filter @gympline/web dev",
+		"build:web": "pnpm --filter @gympline/web build",
+		"start:web": "pnpm --filter @gympline/web start",
 		"dev:api": "pnpm --filter @gympline/api dev",
 		"build:api": "pnpm --filter @gympline/api build",
-		"start:api": "pnpm --filter @gympline/client start",
+		"start:api": "pnpm --filter @gympline/web start",
 		"supabase:start": "pnpm --filter @gympline/api supabase:start",
 		"supabase:stop": "pnpm --filter @gympline/api supabase:stop",
 		"prepare": "husky"
