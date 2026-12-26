@@ -1,4 +1,4 @@
-import type { Equipment } from './equipment.js';
+import type { Equipment } from "./equipment.js";
 
 export interface EquipmentRepository {
 	create(equipment: Equipment): Promise<Equipment>;

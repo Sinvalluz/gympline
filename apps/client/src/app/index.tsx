@@ -1,6 +1,6 @@
-import { Toaster } from '@/components/ui/sonner';
-import AppProviders from '@/providers';
-import { AppRouter } from './router';
+import { Toaster } from "@/components/ui/sonner";
+import AppProviders from "@/providers";
+import { AppRouter } from "./router";
 
 export default function App() {
 	return (

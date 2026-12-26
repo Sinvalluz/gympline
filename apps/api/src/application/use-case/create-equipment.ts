@@ -1,10 +1,10 @@
-import { randomUUID } from 'node:crypto';
-import { Equipment } from '@/domain/equipment/equipment.js';
-import type { EquipmentRepository } from '@/domain/equipment/equipment-repository.js';
-import { EquipmentAlreadyExists } from '../erros/equipment-already-exists.js';
-import type { UseCase } from './use-case.js';
+import { randomUUID } from "node:crypto";
+import { Equipment } from "@/domain/equipment/equipment.js";
+import type { EquipmentRepository } from "@/domain/equipment/equipment-repository.js";
+import { EquipmentAlreadyExists } from "../erros/equipment-already-exists.js";
+import type { UseCase } from "./use-case.js";
 
-type CreateEquipmentInput = Omit<Equipment, 'id' | 'createdAt' | 'updatedAt'>;
+type CreateEquipmentInput = Omit<Equipment, "id" | "createdAt" | "updatedAt">;
 type CreateEquipmentOutput = Equipment;
 
 export default class CreateEquipment implements UseCase<CreateEquipmentInput, CreateEquipmentOutput> {

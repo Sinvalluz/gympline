@@ -1,34 +1,34 @@
 export const paths = {
 	home: {
-		path: '/',
-		getHref: () => '/',
+		path: "/",
+		getHref: () => "/",
 	},
 	auth: {
 		signUp: {
-			path: '/auth/signup',
+			path: "/auth/signup",
 			getHref: (redirectTo?: string | null | undefined) =>
-				`/auth/signup${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ''}`,
+				`/auth/signup${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
 		},
 		signIn: {
-			path: '/auth/signin',
+			path: "/auth/signin",
 			getHref: (redirectTo?: string | null | undefined) =>
-				`/auth/signin${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ''}`,
+				`/auth/signin${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
 		},
 	},
 	dashboard: {
-		path: '/dashboard',
-		getHref: () => '/dashboard',
+		path: "/dashboard",
+		getHref: () => "/dashboard",
 	},
 	routines: {
-		path: '/routines',
-		getHref: () => '/routines',
+		path: "/routines",
+		getHref: () => "/routines",
 	},
 	exercises: {
-		path: '/exercises',
-		getHref: () => '/exercises',
+		path: "/exercises",
+		getHref: () => "/exercises",
 	},
 	profile: {
-		path: '/profile',
-		getHref: () => '/profile',
+		path: "/profile",
+		getHref: () => "/profile",
 	},
 } as const;

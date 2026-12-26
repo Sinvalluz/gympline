@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { NavLink } from '@/components/nav-link';
-import LogoWithName from '@/components/ui/logo-with-name';
+import { useEffect } from "react";
+import { NavLink } from "@/components/nav-link";
+import LogoWithName from "@/components/ui/logo-with-name";
 import {
 	Sidebar,
 	SidebarContent,
@@ -11,8 +11,8 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
-} from '@/components/ui/sidebar';
-import { paths } from '@/config/path';
+} from "@/components/ui/sidebar";
+import { paths } from "@/config/path";
 
 export function HomeSidebar() {
 	const { setOpen } = useSidebar();
@@ -25,16 +25,16 @@ export function HomeSidebar() {
 		};
 
 		handleResize();
-		window.addEventListener('resize', handleResize);
+		window.addEventListener("resize", handleResize);
 
-		return () => window.removeEventListener('resize', handleResize);
+		return () => window.removeEventListener("resize", handleResize);
 	}, [setOpen]);
 	return (
-		<Sidebar collapsible='offcanvas'>
+		<Sidebar collapsible="offcanvas">
 			<SidebarHeader>
-				<SidebarMenu className='flex'>
-					<div className='flex px-2'>
-						<LogoWithName className='text-foreground' />
+				<SidebarMenu className="flex">
+					<div className="flex px-2">
+						<LogoWithName className="text-foreground" />
 					</div>
 				</SidebarMenu>
 			</SidebarHeader>
@@ -63,7 +63,7 @@ export function HomeSidebar() {
 							<SidebarMenuItem>
 								<SidebarMenuButton
 									asChild
-									className='bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground'
+									className="bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground"
 								>
 									<NavLink to={paths.auth.signUp.path}>Cadastro</NavLink>
 								</SidebarMenuButton>

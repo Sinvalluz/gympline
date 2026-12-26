@@ -1,7 +1,7 @@
-import type { AuthGateway } from '@/application/gateway/auth-gateway.js';
-import type { UserRepository } from '@/domain/user/user-repository.js';
-import { InvalidCredentialsError } from '../../erros/invalid-credentials.js';
-import type { UseCase } from '../use-case.js';
+import type { AuthGateway } from "@/application/gateway/auth-gateway.js";
+import type { UserRepository } from "@/domain/user/user-repository.js";
+import { InvalidCredentialsError } from "../../erros/invalid-credentials.js";
+import type { UseCase } from "../use-case.js";
 
 export type LoginUserInput = {
 	email: string;

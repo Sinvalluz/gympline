@@ -1,5 +1,5 @@
-import type { AuthGateway } from '@/application/gateway/auth-gateway.js';
-import type { UseCase } from '../use-case.js';
+import type { AuthGateway } from "@/application/gateway/auth-gateway.js";
+import type { UseCase } from "../use-case.js";
 
 type LogoutUserInput = { accessToken: string };
 

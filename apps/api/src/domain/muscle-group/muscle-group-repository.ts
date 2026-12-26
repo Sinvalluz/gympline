@@ -1,4 +1,4 @@
-import type MuscleGroup from './muscle-group.js';
+import type MuscleGroup from "./muscle-group.js";
 
 export interface MuscleGroupRepository {
 	create(muscleGroup: MuscleGroup): Promise<MuscleGroup>;

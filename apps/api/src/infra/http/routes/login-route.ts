@@ -1,9 +1,9 @@
-import type { FastifyInstance } from 'fastify';
-import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import type { LoginUser } from '@/application/use-case/auth/login-user.js';
-import { paths } from '@/infra/config/path.js';
-import { LoginRequestSchema } from '../dto/login-request.js';
-import { LoginResponseSchema } from '../dto/login-response.js';
+import type { FastifyInstance } from "fastify";
+import type { ZodTypeProvider } from "fastify-type-provider-zod";
+import type { LoginUser } from "@/application/use-case/auth/login-user.js";
+import { paths } from "@/infra/config/path.js";
+import { LoginRequestSchema } from "../dto/login-request.js";
+import { LoginResponseSchema } from "../dto/login-response.js";
 
 export class LoginRoute {
 	constructor(
@@ -12,7 +12,7 @@ export class LoginRoute {
 	) {}
 	execute() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'POST',
+			method: "POST",
 			url: paths.auth.login,
 			schema: {
 				body: LoginRequestSchema,
@@ -29,23 +29,23 @@ export class LoginRoute {
 				});
 
 				return reply
-					.setCookie('access_token', accessToken, {
+					.setCookie("access_token", accessToken, {
 						httpOnly: true,
 						maxAge: expiresIn,
-						path: '/',
+						path: "/",
 						secure: true,
 						signed: true,
-						sameSite: 'lax',
+						sameSite: "lax",
 					})
-					.setCookie('refresh_token', refreshToken, {
+					.setCookie("refresh_token", refreshToken, {
 						httpOnly: true,
-						path: '/',
+						path: "/",
 						secure: true,
 						signed: true,
-						sameSite: 'lax',
+						sameSite: "lax",
 					})
 					.code(200)
-					.send({ message: 'Usuário autenticado com sucesso' });
+					.send({ message: "Usuário autenticado com sucesso" });
 			},
 		});
 	}

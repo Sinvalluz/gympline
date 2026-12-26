@@ -1,6 +1,6 @@
-import type { EquipmentRepository } from '@/domain/equipment/equipment-repository.js';
-import { EquipmentNotFound } from '../erros/equipment-not-found.js';
-import type { UseCase } from './use-case.js';
+import type { EquipmentRepository } from "@/domain/equipment/equipment-repository.js";
+import { EquipmentNotFound } from "../erros/equipment-not-found.js";
+import type { UseCase } from "./use-case.js";
 
 type DeleteEquipmentInput = { id: string };
 type DeleteEquipmentOutput = undefined;

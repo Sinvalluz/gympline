@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
-import { cn } from '@/lib/utils';
+import { Link } from "react-router";
+import { cn } from "@/lib/utils";
 
 interface NavLinkProps {
 	to: string;
@@ -12,7 +12,7 @@ export function NavLink({ to, children, className }: NavLinkProps) {
 		<Link
 			to={to}
 			className={cn(
-				'px-3 py-1.5 text-secondary-foreground text-sm font-semibold hover:text-foreground transition',
+				"px-3 py-1.5 text-secondary-foreground text-sm font-semibold hover:text-foreground transition",
 				className,
 			)}
 		>

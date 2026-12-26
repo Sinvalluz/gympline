@@ -1,5 +1,5 @@
-import { createContext, type ReactNode, useContext, useState } from 'react';
-import type { User } from '@/types/user/user';
+import { createContext, type ReactNode, useContext, useState } from "react";
+import type { User } from "@/types/user/user";
 
 export interface AuthContextType {
 	user: User | null;
@@ -21,7 +21,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 export function useAuth(): AuthContextType {
 	const context = useContext(AuthContext);
 	if (!context) {
-		throw new Error('useAuth deve ser usado dentro de <AuthProvider>');
+		throw new Error("useAuth deve ser usado dentro de <AuthProvider>");
 	}
 	return context;
 }

@@ -1,10 +1,10 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { CircleUserRound, PanelRightClose } from 'lucide-react';
-import { NavLink, useNavigate } from 'react-router';
-import { paths } from '@/config/path';
-import { useAuth } from '@/providers/auth-provider';
-import { useTheme } from '@/providers/theme-provider';
-import logout from '@/services/logout';
+import { useQueryClient } from "@tanstack/react-query";
+import { CircleUserRound, PanelRightClose } from "lucide-react";
+import { NavLink, useNavigate } from "react-router";
+import { paths } from "@/config/path";
+import { useAuth } from "@/providers/auth-provider";
+import { useTheme } from "@/providers/theme-provider";
+import logout from "@/services/logout";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -17,8 +17,8 @@ import {
 	DropdownMenuSubContent,
 	DropdownMenuSubTrigger,
 	DropdownMenuTrigger,
-} from './ui/dropdown-menu';
-import { useSidebar } from './ui/sidebar';
+} from "./ui/dropdown-menu";
+import { useSidebar } from "./ui/sidebar";
 
 export default function AppHeader() {
 	const { toggleSidebar } = useSidebar();
@@ -27,28 +27,28 @@ export default function AppHeader() {
 	const navigate = useNavigate();
 	const { setTheme } = useTheme();
 	return (
-		<header className='flex w-full h-18 items-center justify-between border-b border-border bg-background px-4 md:hidden'>
+		<header className="flex w-full h-18 items-center justify-between border-b border-border bg-background px-4 md:hidden">
 			<PanelRightClose
-				className='cursor-pointer size-4'
+				className="cursor-pointer size-4"
 				strokeWidth={1.5}
 				onClick={() => {
 					toggleSidebar();
 				}}
 			/>
 
-			<div className='flex items-center gap-2'>
-				<span className='block font-medium text-ellipsis'>{user?.name}</span>
+			<div className="flex items-center gap-2">
+				<span className="block font-medium text-ellipsis">{user?.name}</span>
 
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
 						{user?.imgUrl ? (
 							<img
 								src={user.imgUrl}
-								alt='Foto de perfil'
+								alt="Foto de perfil"
 								width={32}
 								height={32}
-								className='rounded-full'
-								loading='eager'
+								className="rounded-full"
+								loading="eager"
 							/>
 						) : (
 							<CircleUserRound
@@ -70,8 +70,8 @@ export default function AppHeader() {
 								<DropdownMenuSubTrigger>Trocar tema</DropdownMenuSubTrigger>
 								<DropdownMenuPortal>
 									<DropdownMenuSubContent>
-										<DropdownMenuItem onClick={() => setTheme('light')}>Claro</DropdownMenuItem>
-										<DropdownMenuItem onClick={() => setTheme('dark')}>Escuro</DropdownMenuItem>
+										<DropdownMenuItem onClick={() => setTheme("light")}>Claro</DropdownMenuItem>
+										<DropdownMenuItem onClick={() => setTheme("dark")}>Escuro</DropdownMenuItem>
 									</DropdownMenuSubContent>
 								</DropdownMenuPortal>
 							</DropdownMenuSub>

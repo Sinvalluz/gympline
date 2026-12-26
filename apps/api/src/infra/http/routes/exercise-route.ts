@@ -1,9 +1,9 @@
-import type { FastifyInstance } from 'fastify';
-import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import type CreateExercise from '@/application/use-case/create-exercise.js';
-import { paths } from '@/infra/config/path.js';
-import { jwtVerify } from '../decorators/jwt-verify.js';
-import { ExerciseCreateDto, ExerciseResponseDto } from '../dto/exercise-dto.js';
+import type { FastifyInstance } from "fastify";
+import type { ZodTypeProvider } from "fastify-type-provider-zod";
+import type CreateExercise from "@/application/use-case/create-exercise.js";
+import { paths } from "@/infra/config/path.js";
+import { jwtVerify } from "../decorators/jwt-verify.js";
+import { ExerciseCreateDto, ExerciseResponseDto } from "../dto/exercise-dto.js";
 
 export default class ExerciseRoute {
 	constructor(
@@ -13,7 +13,7 @@ export default class ExerciseRoute {
 
 	async create() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'POST',
+			method: "POST",
 			url: paths.exercise,
 			schema: {
 				body: ExerciseCreateDto,

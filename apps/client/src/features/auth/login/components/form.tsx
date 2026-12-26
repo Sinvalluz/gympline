@@ -1,24 +1,24 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
-import type { AxiosError } from 'axios';
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
-import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import type { AxiosError } from "axios";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 // import { Checkbox } from '@/components/ui/checkbox';
-import { Spinner } from '@/components/ui/spinner';
-import { paths } from '@/config/path';
-import type { ResponseError } from '@/types/response-error';
-import HookFormController from '../../components/auth-input-group';
-import { LoginRequest } from '../services/login-request';
-import { type LoginFormData, LoginFormSchema } from '../types/login-request-type';
+import { Spinner } from "@/components/ui/spinner";
+import { paths } from "@/config/path";
+import type { ResponseError } from "@/types/response-error";
+import HookFormController from "../../components/auth-input-group";
+import { LoginRequest } from "../services/login-request";
+import { type LoginFormData, LoginFormSchema } from "../types/login-request-type";
 
 export default function LoginForm() {
 	const form = useForm<LoginFormData>({
 		resolver: zodResolver(LoginFormSchema),
 		defaultValues: {
-			email: '',
-			password: '',
+			email: "",
+			password: "",
 		},
 	});
 
@@ -34,9 +34,9 @@ export default function LoginForm() {
 			toast.error(
 				error.response
 					? error.response?.data.error.message
-					: 'Erro ao tentar fazer login. Tente novamente mais tarde.',
+					: "Erro ao tentar fazer login. Tente novamente mais tarde.",
 				{
-					position: 'bottom-right',
+					position: "bottom-right",
 				},
 			);
 		},
@@ -50,22 +50,22 @@ export default function LoginForm() {
 	return (
 		<form
 			onSubmit={form.handleSubmit(onSubmit)}
-			className='space-y-4'
+			className="space-y-4"
 		>
 			<HookFormController
-				label='Email'
-				name='email'
+				label="Email"
+				name="email"
 				control={form.control}
-				placeholder='email@exemplo.com'
-				type='email'
+				placeholder="email@exemplo.com"
+				type="email"
 				maxLength={100}
 			/>
 			<HookFormController
-				label='Senha'
-				name='password'
+				label="Senha"
+				name="password"
 				control={form.control}
-				placeholder='••••••••'
-				type='password'
+				placeholder="••••••••"
+				type="password"
 				maxLength={100}
 			/>
 
@@ -83,10 +83,10 @@ export default function LoginForm() {
 			</div> */}
 
 			<Button
-				type='submit'
-				className='w-full p-4 h-auto font-bold cursor-pointer mt-2 bg-highlights text-white hover:bg-highlights/80 shadow-md'
+				type="submit"
+				className="w-full p-4 h-auto font-bold cursor-pointer mt-2 bg-highlights text-white hover:bg-highlights/80 shadow-md"
 			>
-				{registering.isPending ? <Spinner /> : 'Entrar'}
+				{registering.isPending ? <Spinner /> : "Entrar"}
 			</Button>
 		</form>
 	);

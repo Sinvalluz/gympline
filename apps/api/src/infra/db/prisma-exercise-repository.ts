@@ -1,7 +1,7 @@
-import { Equipment } from '@/domain/equipment/equipment.js';
-import { Exercise } from '@/domain/exercise/exercise.js';
-import type { ExerciseRepository } from '@/domain/exercise/exercise-repository.js';
-import type { PrismaClient } from '../../../generated/prisma/client.js';
+import { Equipment } from "@/domain/equipment/equipment.js";
+import { Exercise } from "@/domain/exercise/exercise.js";
+import type { ExerciseRepository } from "@/domain/exercise/exercise-repository.js";
+import type { PrismaClient } from "../../../generated/prisma/client.js";
 
 export default class PrismaExerciseRepository implements ExerciseRepository {
 	constructor(private readonly prismaClient: PrismaClient) {}

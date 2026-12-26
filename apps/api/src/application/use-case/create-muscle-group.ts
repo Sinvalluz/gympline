@@ -1,10 +1,10 @@
-import { randomUUID } from 'node:crypto';
-import MuscleGroup from '@/domain/muscle-group/muscle-group.js';
-import type { MuscleGroupRepository } from '@/domain/muscle-group/muscle-group-repository.js';
-import { MuscleGroupAlreadyExists } from '../erros/muscle-group-already-exists.js';
-import type { UseCase } from './use-case.js';
+import { randomUUID } from "node:crypto";
+import MuscleGroup from "@/domain/muscle-group/muscle-group.js";
+import type { MuscleGroupRepository } from "@/domain/muscle-group/muscle-group-repository.js";
+import { MuscleGroupAlreadyExists } from "../erros/muscle-group-already-exists.js";
+import type { UseCase } from "./use-case.js";
 
-type CreateMuscleGroupInput = Omit<MuscleGroup, 'id' | 'createdAt' | 'updatedAt'>;
+type CreateMuscleGroupInput = Omit<MuscleGroup, "id" | "createdAt" | "updatedAt">;
 type CreateMuscleGroupOutput = MuscleGroup;
 
 export default class CreateMuscleGroup implements UseCase<CreateMuscleGroupInput, CreateMuscleGroupOutput> {

@@ -1,6 +1,6 @@
-import type { PrismaClient } from '../../../generated/prisma/client.js';
-import { User } from '../../domain/user/user.js';
-import type { UserRepository } from '../../domain/user/user-repository.js';
+import type { PrismaClient } from "../../../generated/prisma/client.js";
+import { User } from "../../domain/user/user.js";
+import type { UserRepository } from "../../domain/user/user-repository.js";
 
 export class PrismaUserRepository implements UserRepository {
 	constructor(private readonly prismaClient: PrismaClient) {}

@@ -1,4 +1,4 @@
-import CreateExerciseDialog from '@/features/exercises/components/create-exercise-dialog';
+import CreateExerciseDialog from "@/features/exercises/components/create-exercise-dialog";
 
 export default function ExercisesRoute() {
 	return (

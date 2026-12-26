@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
-import { paths } from '@/config/path';
+import { Link } from "react-router";
+import { paths } from "@/config/path";
 
 export default function NotFoundRoute() {
 	return (

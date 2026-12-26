@@ -1,6 +1,6 @@
-import type { Equipment } from '@/domain/equipment/equipment.js';
-import type { EquipmentRepository } from '@/domain/equipment/equipment-repository.js';
-import type { UseCase } from './use-case.js';
+import type { Equipment } from "@/domain/equipment/equipment.js";
+import type { EquipmentRepository } from "@/domain/equipment/equipment-repository.js";
+import type { UseCase } from "./use-case.js";
 
 type ListAllEquipmentsInput = undefined;
 type ListAllEquipmentsOutput = Equipment[];

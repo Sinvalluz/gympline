@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import type { Variants } from 'motion/react';
-import { motion, useAnimation } from 'motion/react';
-import type { HTMLAttributes } from 'react';
-import { forwardRef, useCallback, useImperativeHandle, useRef } from 'react';
+import type { Variants } from "motion/react";
+import { motion, useAnimation } from "motion/react";
+import type { HTMLAttributes } from "react";
+import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 export interface SunIconHandle {
 	startAnimation: () => void;
@@ -33,8 +33,8 @@ const SunIcon = forwardRef<SunIconHandle, SunIconProps>(
 			isControlledRef.current = true;
 
 			return {
-				startAnimation: () => controls.start('animate'),
-				stopAnimation: () => controls.start('normal'),
+				startAnimation: () => controls.start("animate"),
+				stopAnimation: () => controls.start("normal"),
 			};
 		});
 
@@ -43,7 +43,7 @@ const SunIcon = forwardRef<SunIconHandle, SunIconProps>(
 				if (isControlledRef.current) {
 					onMouseEnter?.(e);
 				} else {
-					controls.start('animate');
+					controls.start("animate");
 				}
 			},
 			[controls, onMouseEnter],
@@ -54,7 +54,7 @@ const SunIcon = forwardRef<SunIconHandle, SunIconProps>(
 				if (isControlledRef.current) {
 					onMouseLeave?.(e);
 				} else {
-					controls.start('normal');
+					controls.start("normal");
 				}
 			},
 			[controls, onMouseLeave],
@@ -68,31 +68,31 @@ const SunIcon = forwardRef<SunIconHandle, SunIconProps>(
 				{...props}
 			>
 				<svg
-					fill='none'
+					fill="none"
 					height={size}
-					stroke='currentColor'
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					strokeWidth='2'
-					viewBox='0 0 24 24'
+					stroke="currentColor"
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					strokeWidth="2"
+					viewBox="0 0 24 24"
 					width={size}
-					xmlns='http://www.w3.org/2000/svg'
+					xmlns="http://www.w3.org/2000/svg"
 				>
 					<title>Sun</title>
 					<circle
-						cx='12'
-						cy='12'
-						r='4'
+						cx="12"
+						cy="12"
+						r="4"
 					/>
 					{[
-						'M12 2v2',
-						'm19.07 4.93-1.41 1.41',
-						'M20 12h2',
-						'm17.66 17.66 1.41 1.41',
-						'M12 20v2',
-						'm6.34 17.66-1.41 1.41',
-						'M2 12h2',
-						'm4.93 4.93 1.41 1.41',
+						"M12 2v2",
+						"m19.07 4.93-1.41 1.41",
+						"M20 12h2",
+						"m17.66 17.66 1.41 1.41",
+						"M12 20v2",
+						"m6.34 17.66-1.41 1.41",
+						"M2 12h2",
+						"m4.93 4.93 1.41 1.41",
 					].map((d, index) => (
 						<motion.path
 							animate={controls}
@@ -108,6 +108,6 @@ const SunIcon = forwardRef<SunIconHandle, SunIconProps>(
 	},
 );
 
-SunIcon.displayName = 'SunIcon';
+SunIcon.displayName = "SunIcon";
 
 export { SunIcon };

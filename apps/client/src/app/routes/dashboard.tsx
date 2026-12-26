@@ -1,9 +1,9 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router';
-import { Button } from '@/components/ui/button';
-import { paths } from '@/config/path';
-import { useAuth } from '@/providers/auth-provider';
-import logout from '@/services/logout';
+import { useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
+import { Button } from "@/components/ui/button";
+import { paths } from "@/config/path";
+import { useAuth } from "@/providers/auth-provider";
+import logout from "@/services/logout";
 
 export default function DashboardRoute() {
 	const { user, setUser } = useAuth();

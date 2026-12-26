@@ -1,7 +1,7 @@
-import z from 'zod';
+import z from "zod";
 
 export const MuscleGroupCreateDto = z.object({
-	name: z.string('O nome precisa ser uma string').min(1, 'O nome é obrigatório'),
+	name: z.string("O nome precisa ser uma string").min(1, "O nome é obrigatório"),
 });
 
 export const MuscleGroupResponseDto = z.object({
@@ -12,5 +12,5 @@ export const MuscleGroupResponseDto = z.object({
 });
 
 export const MuscleGroupUpdateDto = z.object({
-	name: z.string('O nome precisa ser uma string').min(1, 'O nome é obrigatório'),
+	name: z.string("O nome precisa ser uma string").min(1, "O nome é obrigatório"),
 });

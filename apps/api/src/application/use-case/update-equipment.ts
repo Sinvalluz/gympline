@@ -1,9 +1,9 @@
-import { Equipment } from '@/domain/equipment/equipment.js';
-import type { EquipmentRepository } from '@/domain/equipment/equipment-repository.js';
-import { EquipmentNotFound } from '../erros/equipment-not-found.js';
-import type { UseCase } from './use-case.js';
+import { Equipment } from "@/domain/equipment/equipment.js";
+import type { EquipmentRepository } from "@/domain/equipment/equipment-repository.js";
+import { EquipmentNotFound } from "../erros/equipment-not-found.js";
+import type { UseCase } from "./use-case.js";
 
-type UpdateEquipmentInput = Omit<Equipment, 'createdAt' | 'updatedAt'>;
+type UpdateEquipmentInput = Omit<Equipment, "createdAt" | "updatedAt">;
 
 type UpdateEquipmentOutput = undefined;
 

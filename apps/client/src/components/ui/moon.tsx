@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import type { Transition, Variants } from 'motion/react';
-import { motion, useAnimation } from 'motion/react';
-import type { HTMLAttributes } from 'react';
-import { forwardRef, useCallback, useImperativeHandle, useRef } from 'react';
+import type { Transition, Variants } from "motion/react";
+import { motion, useAnimation } from "motion/react";
+import type { HTMLAttributes } from "react";
+import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
 
-import { cn } from '@/lib/utils';
+import { cn } from "@/lib/utils";
 
 export interface MoonIconHandle {
 	startAnimation: () => void;
@@ -27,7 +27,7 @@ const SVG_VARIANTS: Variants = {
 
 const SVG_TRANSITION: Transition = {
 	duration: 1.2,
-	ease: 'easeInOut',
+	ease: "easeInOut",
 };
 
 const MoonIcon = forwardRef<MoonIconHandle, MoonIconProps>(
@@ -39,8 +39,8 @@ const MoonIcon = forwardRef<MoonIconHandle, MoonIconProps>(
 			isControlledRef.current = true;
 
 			return {
-				startAnimation: () => controls.start('animate'),
-				stopAnimation: () => controls.start('normal'),
+				startAnimation: () => controls.start("animate"),
+				stopAnimation: () => controls.start("normal"),
 			};
 		});
 
@@ -49,7 +49,7 @@ const MoonIcon = forwardRef<MoonIconHandle, MoonIconProps>(
 				if (isControlledRef.current) {
 					onMouseEnter?.(e);
 				} else {
-					controls.start('animate');
+					controls.start("animate");
 				}
 			},
 			[controls, onMouseEnter],
@@ -60,7 +60,7 @@ const MoonIcon = forwardRef<MoonIconHandle, MoonIconProps>(
 				if (isControlledRef.current) {
 					onMouseLeave?.(e);
 				} else {
-					controls.start('normal');
+					controls.start("normal");
 				}
 			},
 			[controls, onMouseLeave],
@@ -75,25 +75,25 @@ const MoonIcon = forwardRef<MoonIconHandle, MoonIconProps>(
 			>
 				<motion.svg
 					animate={controls}
-					fill='none'
+					fill="none"
 					height={size}
-					stroke='currentColor'
-					strokeLinecap='round'
-					strokeLinejoin='round'
-					strokeWidth='2'
+					stroke="currentColor"
+					strokeLinecap="round"
+					strokeLinejoin="round"
+					strokeWidth="2"
 					transition={SVG_TRANSITION}
 					variants={SVG_VARIANTS}
-					viewBox='0 0 24 24'
+					viewBox="0 0 24 24"
 					width={size}
-					xmlns='http://www.w3.org/2000/svg'
+					xmlns="http://www.w3.org/2000/svg"
 				>
-					<path d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' />
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
 				</motion.svg>
 			</div>
 		);
 	},
 );
 
-MoonIcon.displayName = 'MoonIcon';
+MoonIcon.displayName = "MoonIcon";
 
 export { MoonIcon };

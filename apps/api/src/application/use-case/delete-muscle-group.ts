@@ -1,6 +1,6 @@
-import type { MuscleGroupRepository } from '@/domain/muscle-group/muscle-group-repository.js';
-import { MuscleGroupNotFound } from '../erros/muscle-group-not-found.js';
-import type { UseCase } from './use-case.js';
+import type { MuscleGroupRepository } from "@/domain/muscle-group/muscle-group-repository.js";
+import { MuscleGroupNotFound } from "../erros/muscle-group-not-found.js";
+import type { UseCase } from "./use-case.js";
 
 type DeleteMuscleGroupInput = { id: string };
 type DeleteMuscleGroupOutput = undefined;

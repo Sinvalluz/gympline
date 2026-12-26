@@ -1,14 +1,14 @@
-import type { FastifyInstance } from 'fastify';
-import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import z from 'zod';
-import type CreateEquipment from '@/application/use-case/create-equipment.js';
-import type DeleteEquipment from '@/application/use-case/delete-equipment.js';
-import type ListAllEquipments from '@/application/use-case/list-all-equipments.js';
-import type UpdateEquipment from '@/application/use-case/update-equipment.js';
-import { paths } from '@/infra/config/path.js';
-import { adminVerify } from '../decorators/admin-verify.js';
-import { jwtVerify } from '../decorators/jwt-verify.js';
-import { EquipmentCreateDto, EquipmentResponseDto, EquipmentUpdateDto } from '../dto/equipment-dto.js';
+import type { FastifyInstance } from "fastify";
+import type { ZodTypeProvider } from "fastify-type-provider-zod";
+import z from "zod";
+import type CreateEquipment from "@/application/use-case/create-equipment.js";
+import type DeleteEquipment from "@/application/use-case/delete-equipment.js";
+import type ListAllEquipments from "@/application/use-case/list-all-equipments.js";
+import type UpdateEquipment from "@/application/use-case/update-equipment.js";
+import { paths } from "@/infra/config/path.js";
+import { adminVerify } from "../decorators/admin-verify.js";
+import { jwtVerify } from "../decorators/jwt-verify.js";
+import { EquipmentCreateDto, EquipmentResponseDto, EquipmentUpdateDto } from "../dto/equipment-dto.js";
 
 export default class EquipmentRoute {
 	constructor(
@@ -21,7 +21,7 @@ export default class EquipmentRoute {
 
 	async create() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'POST',
+			method: "POST",
 			url: paths.equipment,
 			schema: {
 				body: EquipmentCreateDto,
@@ -44,7 +44,7 @@ export default class EquipmentRoute {
 
 	async listALL() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'GET',
+			method: "GET",
 			url: paths.equipment,
 			schema: {
 				response: {
@@ -62,11 +62,11 @@ export default class EquipmentRoute {
 
 	async update() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'PUT',
+			method: "PUT",
 			url: `${paths.equipment}/:id`,
 			schema: {
 				params: z.object({
-					id: z.uuid('O id como parâmetro é obrigatório ou está incorreto'),
+					id: z.uuid("O id como parâmetro é obrigatório ou está incorreto"),
 				}),
 				body: EquipmentUpdateDto,
 				response: {
@@ -79,18 +79,18 @@ export default class EquipmentRoute {
 
 				await this.updateEquipment.execute({ id: params.id, name: body.name });
 
-				return reply.code(204).send({ message: 'Equipamento atualizado com sucesso' });
+				return reply.code(204).send({ message: "Equipamento atualizado com sucesso" });
 			},
 		});
 	}
 
 	async delete() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'DELETE',
+			method: "DELETE",
 			url: `${paths.equipment}/:id`,
 			schema: {
 				params: z.object({
-					id: z.uuid('O id como parâmetro é obrigatório ou está incorreto'),
+					id: z.uuid("O id como parâmetro é obrigatório ou está incorreto"),
 				}),
 				response: {
 					204: z.object({ message: z.string() }),
@@ -102,7 +102,7 @@ export default class EquipmentRoute {
 
 				await this.deleteEquipment.execute({ id: params.id });
 
-				return reply.code(204).send({ message: 'Equipamento deletado com sucesso' });
+				return reply.code(204).send({ message: "Equipamento deletado com sucesso" });
 			},
 		});
 	}

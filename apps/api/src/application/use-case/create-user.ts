@@ -1,7 +1,7 @@
-import { EmailIsAlreadyInUse } from '@/application/erros/email-is-already-in-use.js';
-import { User } from '@/domain/user/user.js';
-import type { UserRepository } from '@/domain/user/user-repository.js';
-import type { UseCase } from './use-case.js';
+import { EmailIsAlreadyInUse } from "@/application/erros/email-is-already-in-use.js";
+import { User } from "@/domain/user/user.js";
+import type { UserRepository } from "@/domain/user/user-repository.js";
+import type { UseCase } from "./use-case.js";
 
 export type CreateUserInput = {
 	id: string;
@@ -26,7 +26,7 @@ export class CreateUser implements UseCase<CreateUserInput, CreateUserOutput> {
 				createUserInput.id,
 				createUserInput.email,
 				createUserInput.name,
-				'USER',
+				"USER",
 				null,
 				new Date(),
 				new Date(),

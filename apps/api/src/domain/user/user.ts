@@ -3,7 +3,7 @@ export class User {
 		readonly id: string,
 		readonly email: string,
 		readonly name: string,
-		readonly role: 'USER' | 'ADMIN',
+		readonly role: "USER" | "ADMIN",
 		readonly imgUrl: string | null,
 		readonly createdAt: Date,
 		readonly updatedAt: Date,

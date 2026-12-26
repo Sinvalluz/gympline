@@ -1,6 +1,6 @@
-import type { Dispatch, SetStateAction } from 'react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import type { Dispatch, SetStateAction } from "react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type YearSelectProps = {
 	currentYear: number;
@@ -15,20 +15,20 @@ export default function YearSelect({ currentYear, yearSelected, setYearSelected 
 		years.push(currentYear - i);
 	}
 	return (
-		<div className='flex flex-col gap-4'>
+		<div className="flex flex-col gap-4">
 			{years.map((year) => {
 				return (
 					<Button
 						className={cn(
-							'p-2 w-full rounded-lg cursor-pointer md:w-32',
-							year === yearSelected ? 'bg-primary' : 'bg-transparent text-foreground hover:text-white',
+							"p-2 w-full rounded-lg cursor-pointer md:w-32",
+							year === yearSelected ? "bg-primary" : "bg-transparent text-foreground hover:text-white",
 						)}
 						key={year}
 						onClick={() => {
 							setYearSelected(year);
 						}}
 					>
-						<span className='text-start w-full'>{year}</span>
+						<span className="text-start w-full">{year}</span>
 					</Button>
 				);
 			})}

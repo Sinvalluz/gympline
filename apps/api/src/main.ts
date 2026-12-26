@@ -1,25 +1,25 @@
-import fastifyCookie from '@fastify/cookie';
-import { fastifyCors } from '@fastify/cors';
-import fastifySwagger from '@fastify/swagger';
-import ScalarApiReference from '@scalar/fastify-api-reference';
-import fastify, { type FastifyError } from 'fastify';
+import fastifyCookie from "@fastify/cookie";
+import { fastifyCors } from "@fastify/cors";
+import fastifySwagger from "@fastify/swagger";
+import ScalarApiReference from "@scalar/fastify-api-reference";
+import fastify, { type FastifyError } from "fastify";
 import {
 	jsonSchemaTransform,
 	serializerCompiler,
 	validatorCompiler,
 	type ZodTypeProvider,
-} from 'fastify-type-provider-zod';
-import { ZodError } from 'zod';
-import AppError from './application/erros/app-error.js';
-import { env } from './infra/config/env.js';
-import equipmentPlugin from './infra/http/plugins/equipment-plugin.js';
-import exercisePlugin from './infra/http/plugins/exercise-plugin.js';
-import { LoginPlugin } from './infra/http/plugins/login-plugin.js';
-import logoutPlugin from './infra/http/plugins/logout-plugin.js';
-import { mePlugin } from './infra/http/plugins/me-plugin.js';
-import muscleGroupPlugin from './infra/http/plugins/muscle-group-plugin.js';
-import { refreshPlugin } from './infra/http/plugins/refresh-plugin.js';
-import { RegisterPlugin } from './infra/http/plugins/register-plugin.js';
+} from "fastify-type-provider-zod";
+import { ZodError } from "zod";
+import AppError from "./application/erros/app-error.js";
+import { env } from "./infra/config/env.js";
+import equipmentPlugin from "./infra/http/plugins/equipment-plugin.js";
+import exercisePlugin from "./infra/http/plugins/exercise-plugin.js";
+import { LoginPlugin } from "./infra/http/plugins/login-plugin.js";
+import logoutPlugin from "./infra/http/plugins/logout-plugin.js";
+import { mePlugin } from "./infra/http/plugins/me-plugin.js";
+import muscleGroupPlugin from "./infra/http/plugins/muscle-group-plugin.js";
+import { refreshPlugin } from "./infra/http/plugins/refresh-plugin.js";
+import { RegisterPlugin } from "./infra/http/plugins/register-plugin.js";
 
 async function main() {
 	const app = fastify().withTypeProvider<ZodTypeProvider>();
@@ -29,7 +29,7 @@ async function main() {
 
 	app.register(fastifyCors, {
 		origin: true,
-		methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+		methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 		credentials: true,
 	});
 
@@ -47,15 +47,15 @@ async function main() {
 
 		if (error instanceof ZodError) {
 			return reply.code(400).send({
-				message: 'Erro de validação',
+				message: "Erro de validação",
 				errors: error.issues.map((issue) => ({
-					field: issue.path.join('.'),
+					field: issue.path.join("."),
 					message: issue.message,
 				})),
 			});
 		}
 
-		if (error.code?.startsWith('FST_')) {
+		if (error.code?.startsWith("FST_")) {
 			return reply.code(400).send({
 				message: error.message,
 			});
@@ -64,7 +64,7 @@ async function main() {
 		console.error(error);
 
 		return reply.code(500).send({
-			message: 'Erro interno do servidor',
+			message: "Erro interno do servidor",
 		});
 	});
 
@@ -72,9 +72,9 @@ async function main() {
 	app.register(fastifySwagger, {
 		openapi: {
 			info: {
-				title: 'gympline API',
-				description: 'Sample backend service',
-				version: '1.0.0',
+				title: "gympline API",
+				description: "Sample backend service",
+				version: "1.0.0",
 			},
 			servers: [],
 		},
@@ -83,7 +83,7 @@ async function main() {
 
 	// Scalar (Documentação da API)
 	app.register(ScalarApiReference, {
-		routePrefix: '/docs',
+		routePrefix: "/docs",
 	});
 
 	// Registro de rotas
@@ -96,7 +96,7 @@ async function main() {
 	app.register(exercisePlugin);
 	app.register(refreshPlugin);
 
-	app.listen({ port: env.port, host: '0.0.0.0' }, (err) => {
+	app.listen({ port: env.port, host: "0.0.0.0" }, (err) => {
 		if (err) {
 			app.log.error(err);
 			process.exit(1);

@@ -1,11 +1,11 @@
 /** biome-ignore-all lint/style/noNonNullAssertion: <It will always return the email> */
-import type { SupabaseClient } from '@supabase/supabase-js';
-import { EmailIsAlreadyInUse } from '@/application/erros/email-is-already-in-use.js';
-import InternalServerError from '@/application/erros/internal-server-error.js';
-import { InvalidCredentialsError } from '@/application/erros/invalid-credentials.js';
-import { UnauthorizedError } from '@/application/erros/unauthorized-error.js';
-import { UserNotFound } from '@/application/erros/user-not-found.js';
-import type { AuthGateway, CreateUserResponse, Session } from '@/application/gateway/auth-gateway.js';
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { EmailIsAlreadyInUse } from "@/application/erros/email-is-already-in-use.js";
+import InternalServerError from "@/application/erros/internal-server-error.js";
+import { InvalidCredentialsError } from "@/application/erros/invalid-credentials.js";
+import { UnauthorizedError } from "@/application/erros/unauthorized-error.js";
+import { UserNotFound } from "@/application/erros/user-not-found.js";
+import type { AuthGateway, CreateUserResponse, Session } from "@/application/gateway/auth-gateway.js";
 
 export default class SupabaseGateway implements AuthGateway {
 	constructor(private readonly supabaseClient: SupabaseClient) {}
@@ -22,11 +22,11 @@ export default class SupabaseGateway implements AuthGateway {
 		});
 
 		if (error) {
-			if (error.code === 'email_exists') {
+			if (error.code === "email_exists") {
 				throw new EmailIsAlreadyInUse();
 			}
 
-			if (error.code === 'over_email_send_rate_limit') {
+			if (error.code === "over_email_send_rate_limit") {
 				throw new EmailIsAlreadyInUse();
 			}
 
@@ -58,11 +58,11 @@ export default class SupabaseGateway implements AuthGateway {
 		});
 
 		if (error) {
-			if (error.code === 'user_not_found') {
+			if (error.code === "user_not_found") {
 				throw new UserNotFound();
 			}
 
-			if (error.code === 'invalid_credentials') {
+			if (error.code === "invalid_credentials") {
 				throw new InvalidCredentialsError();
 			}
 
@@ -82,7 +82,7 @@ export default class SupabaseGateway implements AuthGateway {
 		const { data, error } = await this.supabaseClient.auth.refreshSession({ refresh_token: refreshToken });
 
 		if (error || !data.session) {
-			throw new UnauthorizedError('O token de atualização enviado é inválido.');
+			throw new UnauthorizedError("O token de atualização enviado é inválido.");
 		}
 
 		const session: Session = {

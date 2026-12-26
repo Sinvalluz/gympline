@@ -1,5 +1,5 @@
-import z from 'zod';
-import 'dotenv/config';
+import z from "zod";
+import "dotenv/config";
 
 export const EnvSchema = z.object({
 	DATABASE_URL: z.string(),

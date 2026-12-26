@@ -1,6 +1,6 @@
-import type { Equipment } from '@/domain/equipment/equipment.js';
-import type { EquipmentRepository } from '@/domain/equipment/equipment-repository.js';
-import type { PrismaClient } from '../../../generated/prisma/client.js';
+import type { Equipment } from "@/domain/equipment/equipment.js";
+import type { EquipmentRepository } from "@/domain/equipment/equipment-repository.js";
+import type { PrismaClient } from "../../../generated/prisma/client.js";
 
 export default class PrismaEquipmentRepository implements EquipmentRepository {
 	constructor(private readonly prismaClient: PrismaClient) {}

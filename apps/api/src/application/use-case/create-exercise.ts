@@ -1,12 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import type { EquipmentRepository } from '@/domain/equipment/equipment-repository.js';
-import { Exercise, type ExerciseType } from '@/domain/exercise/exercise.js';
-import type { ExerciseRepository } from '@/domain/exercise/exercise-repository.js';
-import type { MuscleGroupRepository } from '@/domain/muscle-group/muscle-group-repository.js';
-import { EquipmentNotFound } from '../erros/equipment-not-found.js';
-import { ExerciseAlreadyExists } from '../erros/exercise-already-exists.js';
-import { MuscleGroupNotFound } from '../erros/muscle-group-not-found.js';
-import type { UseCase } from './use-case.js';
+import { randomUUID } from "node:crypto";
+import type { EquipmentRepository } from "@/domain/equipment/equipment-repository.js";
+import { Exercise, type ExerciseType } from "@/domain/exercise/exercise.js";
+import type { ExerciseRepository } from "@/domain/exercise/exercise-repository.js";
+import type { MuscleGroupRepository } from "@/domain/muscle-group/muscle-group-repository.js";
+import { EquipmentNotFound } from "../erros/equipment-not-found.js";
+import { ExerciseAlreadyExists } from "../erros/exercise-already-exists.js";
+import { MuscleGroupNotFound } from "../erros/muscle-group-not-found.js";
+import type { UseCase } from "./use-case.js";
 
 type CreateExerciseInput = {
 	name: string;

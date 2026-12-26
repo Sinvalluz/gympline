@@ -1,7 +1,7 @@
-import type { User } from '@/domain/user/user.js';
-import type { UserRepository } from '@/domain/user/user-repository.js';
-import { UserNotFound } from '../erros/user-not-found.js';
-import type { UseCase } from './use-case.js';
+import type { User } from "@/domain/user/user.js";
+import type { UserRepository } from "@/domain/user/user-repository.js";
+import { UserNotFound } from "../erros/user-not-found.js";
+import type { UseCase } from "./use-case.js";
 
 export type ListUserInput = {
 	id: string;

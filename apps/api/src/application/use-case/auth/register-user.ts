@@ -1,8 +1,8 @@
-import { EmailIsAlreadyInUse } from '@/application/erros/email-is-already-in-use.js';
-import type { AuthGateway } from '@/application/gateway/auth-gateway.js';
-import { User } from '@/domain/user/user.js';
-import type { UserRepository } from '@/domain/user/user-repository.js';
-import type { UseCase } from '../use-case.js';
+import { EmailIsAlreadyInUse } from "@/application/erros/email-is-already-in-use.js";
+import type { AuthGateway } from "@/application/gateway/auth-gateway.js";
+import { User } from "@/domain/user/user.js";
+import type { UserRepository } from "@/domain/user/user-repository.js";
+import type { UseCase } from "../use-case.js";
 
 type RegisterUserInput = {
 	email: string;
@@ -34,7 +34,7 @@ export class RegisterUser implements UseCase<RegisterUserInput, RegisterUserOutp
 			registerUserInput.password,
 		);
 
-		const userModel = new User(user.id, user.email, user.name, 'USER', null, new Date(), new Date());
+		const userModel = new User(user.id, user.email, user.name, "USER", null, new Date(), new Date());
 
 		await this.userRepository.create(userModel);
 

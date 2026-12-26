@@ -1,9 +1,9 @@
-import MuscleGroup from '@/domain/muscle-group/muscle-group.js';
-import type { MuscleGroupRepository } from '@/domain/muscle-group/muscle-group-repository.js';
-import { MuscleGroupNotFound } from '../erros/muscle-group-not-found.js';
-import type { UseCase } from './use-case.js';
+import MuscleGroup from "@/domain/muscle-group/muscle-group.js";
+import type { MuscleGroupRepository } from "@/domain/muscle-group/muscle-group-repository.js";
+import { MuscleGroupNotFound } from "../erros/muscle-group-not-found.js";
+import type { UseCase } from "./use-case.js";
 
-type UpdateMuscleGroupInput = Omit<MuscleGroup, 'createdAt' | 'updatedAt'>;
+type UpdateMuscleGroupInput = Omit<MuscleGroup, "createdAt" | "updatedAt">;
 
 type UpdateMuscleGroupOutput = undefined;
 

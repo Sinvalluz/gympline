@@ -1,5 +1,5 @@
-import Axios from 'axios';
-import { env } from '@/config/env';
+import Axios from "axios";
+import { env } from "@/config/env";
 
 const api = Axios.create({
 	baseURL: env.API_URL,
@@ -17,15 +17,15 @@ api.interceptors.response.use(
 
 		if (
 			error.response?.status === 401 &&
-			error.response?.data.error.code === 'UNAUTHORIZED' &&
-			config?.url !== '/auth/refresh' &&
+			error.response?.data.error.code === "UNAUTHORIZED" &&
+			config?.url !== "/auth/refresh" &&
 			!config?._retry
 		) {
 			config._retry = true;
 
 			try {
 				if (!refreshPromise) {
-					refreshPromise = api.get('/auth/refresh');
+					refreshPromise = api.get("/auth/refresh");
 				}
 
 				await refreshPromise;

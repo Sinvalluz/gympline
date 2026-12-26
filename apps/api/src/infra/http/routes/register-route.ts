@@ -1,9 +1,9 @@
-import type { FastifyInstance } from 'fastify';
-import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import type { RegisterUser } from '@/application/use-case/auth/register-user.js';
-import { paths } from '@/infra/config/path.js';
-import { RegisterRequestSchema } from '../dto/register-request.js';
-import { RegisterResponseSchema } from '../dto/register-response.js';
+import type { FastifyInstance } from "fastify";
+import type { ZodTypeProvider } from "fastify-type-provider-zod";
+import type { RegisterUser } from "@/application/use-case/auth/register-user.js";
+import { paths } from "@/infra/config/path.js";
+import { RegisterRequestSchema } from "../dto/register-request.js";
+import { RegisterResponseSchema } from "../dto/register-response.js";
 
 export class RegisterRoute {
 	constructor(
@@ -13,7 +13,7 @@ export class RegisterRoute {
 
 	execute() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'POST',
+			method: "POST",
 			url: paths.auth.register,
 			schema: {
 				body: RegisterRequestSchema,
@@ -31,23 +31,23 @@ export class RegisterRoute {
 				});
 
 				return reply
-					.setCookie('access_token', accessToken, {
+					.setCookie("access_token", accessToken, {
 						httpOnly: true,
 						maxAge: expiresIn,
-						path: '/',
+						path: "/",
 						secure: true,
 						signed: true,
-						sameSite: 'lax',
+						sameSite: "lax",
 					})
-					.setCookie('refresh_token', refreshToken, {
+					.setCookie("refresh_token", refreshToken, {
 						httpOnly: true,
-						path: '/',
+						path: "/",
 						secure: true,
 						signed: true,
-						sameSite: 'lax',
+						sameSite: "lax",
 					})
 					.code(201)
-					.send({ message: 'Usuário criado com sucesso' });
+					.send({ message: "Usuário criado com sucesso" });
 			},
 		});
 	}

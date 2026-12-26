@@ -1,6 +1,6 @@
-import type MuscleGroup from '@/domain/muscle-group/muscle-group.js';
-import type { MuscleGroupRepository } from '@/domain/muscle-group/muscle-group-repository.js';
-import type { PrismaClient } from '../../../generated/prisma/client.js';
+import type MuscleGroup from "@/domain/muscle-group/muscle-group.js";
+import type { MuscleGroupRepository } from "@/domain/muscle-group/muscle-group-repository.js";
+import type { PrismaClient } from "../../../generated/prisma/client.js";
 
 export default class PrismaMuscleGroupRepository implements MuscleGroupRepository {
 	constructor(private readonly prismaClient: PrismaClient) {}

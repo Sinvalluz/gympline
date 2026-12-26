@@ -1,9 +1,9 @@
-import type { FastifyInstance } from 'fastify';
-import type { ZodTypeProvider } from 'fastify-type-provider-zod';
-import type { ListUser } from '@/application/use-case/list-user.js';
-import { paths } from '@/infra/config/path.js';
-import { jwtVerify } from '../decorators/jwt-verify.js';
-import { MeResponseSchema } from '../dto/me-response.js';
+import type { FastifyInstance } from "fastify";
+import type { ZodTypeProvider } from "fastify-type-provider-zod";
+import type { ListUser } from "@/application/use-case/list-user.js";
+import { paths } from "@/infra/config/path.js";
+import { jwtVerify } from "../decorators/jwt-verify.js";
+import { MeResponseSchema } from "../dto/me-response.js";
 
 export class MeRoute {
 	constructor(
@@ -13,7 +13,7 @@ export class MeRoute {
 
 	execute() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
-			method: 'GET',
+			method: "GET",
 			url: paths.auth.me,
 			preHandler: jwtVerify,
 			schema: {
