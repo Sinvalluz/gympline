@@ -33,7 +33,7 @@ export default function HomeFooter() {
 					</li>
 				</ul>
 			</div>
-			<p className='text-center'>© 2026 Progressive. Desenvolvido por Sinval Luz.</p>
+			<p className='text-center'>© 2026 gympline. Desenvolvido por Sinval Luz.</p>
 		</footer>
 	);
 }

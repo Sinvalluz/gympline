@@ -10,7 +10,7 @@ export default function LogoWithName(props: React.SVGProps<SVGSVGElement>) {
 			xmlns='http://www.w3.org/2000/svg'
 			{...props}
 		>
-			<title>Progressive Logo with name</title>
+			<title>gympline Logo with name</title>
 			<path
 				d='M0 27.1239V30.2201C0 31.1324 0.739596 31.872 1.65193 31.872C2.56427 31.872 3.30387 31.1324 3.30387 30.22V27.1239C3.30387 26.2116 2.56427 25.472 1.65193 25.472C0.739596 25.472 0 26.2116 0 27.1239Z'
 				className='fill-primary'

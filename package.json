@@ -1,17 +1,17 @@
 {
-	"name": "progressive",
+	"name": "gympline",
 	"version": "1.0.0",
 	"description": "",
 	"scripts": {
 		"format": "biome format --write . && biome check --write .",
-		"dev:client": "pnpm --filter @progressive/client dev",
-		"build:client": "pnpm --filter @progressive/client build",
-		"preview:client": "pnpm --filter @progressive/client preview",
-		"dev:api": "pnpm --filter @progressive/api dev",
-		"build:api": "pnpm --filter @progressive/api build",
-		"start:api": "pnpm --filter @progressive/client start",
-		"supabase:start": "pnpm --filter @progressive/api supabase:start",
-		"supabase:stop": "pnpm --filter @progressive/api supabase:stop",
+		"dev:client": "pnpm --filter @gympline/client dev",
+		"build:client": "pnpm --filter @gympline/client build",
+		"preview:client": "pnpm --filter @gympline/client preview",
+		"dev:api": "pnpm --filter @gympline/api dev",
+		"build:api": "pnpm --filter @gympline/api build",
+		"start:api": "pnpm --filter @gympline/client start",
+		"supabase:start": "pnpm --filter @gympline/api supabase:start",
+		"supabase:stop": "pnpm --filter @gympline/api supabase:stop",
 		"prepare": "husky"
 	},
 	"lint-staged": {

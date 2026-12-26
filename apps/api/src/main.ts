@@ -72,7 +72,7 @@ async function main() {
 	app.register(fastifySwagger, {
 		openapi: {
 			info: {
-				title: 'Progressive API',
+				title: 'gympline API',
 				description: 'Sample backend service',
 				version: '1.0.0',
 			},

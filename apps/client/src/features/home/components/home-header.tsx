@@ -15,7 +15,7 @@ export default function HomeHeader() {
 			/>
 			<Link to={paths.home.path}>
 				<Logo className='lg:size-16 size-16 text-foreground' />
-				<h1 hidden>Progressive</h1>
+				<h1 hidden>gympline</h1>
 			</Link>
 			<nav className='flex items-center gap-2'>
 				<div className='hidden lg:flex items-center gap-2'>

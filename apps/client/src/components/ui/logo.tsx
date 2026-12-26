@@ -10,7 +10,7 @@ export default function Logo(props: SVGProps<SVGSVGElement>) {
 			xmlns='http://www.w3.org/2000/svg'
 			{...props}
 		>
-			<title>Progressive Logo</title>
+			<title>gympline Logo</title>
 			<path
 				d='M0 37.3223V41.5257C0 42.795 1.029 43.824 2.29834 43.824C3.56768 43.824 4.59668 42.795 4.59668 41.5257V37.3223C4.59668 36.053 3.56768 35.024 2.29834 35.024C1.029 35.024 0 36.053 0 37.3223Z'
 				className='fill-primary'
