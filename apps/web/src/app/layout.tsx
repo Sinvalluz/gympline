@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import GymplineSidebar from "@/components/shared/gympline-sidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import HomeSidebar from "@/features/home/components/home-sidebar";
 import { ThemeProvider } from "@/providers/theme-provider";
 
 const inter = Inter({
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 		>
 			<body className="min-h-full flex flex-col">
 				<SidebarProvider defaultOpen={false}>
-					<GymplineSidebar />
+					<HomeSidebar />
 					<ThemeProvider
 						attribute="class"
 						defaultTheme="system"
