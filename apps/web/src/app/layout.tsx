@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import HomeSidebar from "@/features/home/components/home-sidebar";
-import { ThemeProvider } from "@/providers/theme-provider";
+import AppProvider from "@/providers/app-provider";
 
 const inter = Inter({
 	weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -21,17 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			suppressHydrationWarning
 		>
 			<body className="min-h-full flex flex-col">
-				<SidebarProvider defaultOpen={false}>
-					<HomeSidebar />
-					<ThemeProvider
-						attribute="class"
-						defaultTheme="system"
-						enableSystem
-						disableTransitionOnChange
-					>
-						{children}
-					</ThemeProvider>
-				</SidebarProvider>
+				<AppProvider>{children}</AppProvider>
 			</body>
 		</html>
 	);
