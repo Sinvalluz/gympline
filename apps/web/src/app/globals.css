@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+	--animate-carousel: carousel 20s infinite linear;
 	--font-heading: var(--font-sans);
 	--font-sans: var(--font-sans);
 	--color-sidebar-ring: var(--sidebar-ring);
@@ -157,4 +158,13 @@
 .animate-up {
 	animation: slideInUp 500ms ease-out 0.1s forwards;
 	opacity: 0;
+}
+
+@keyframes carousel {
+	0% {
+		transform: translate(0);
+	}
+	100% {
+		transform: translateX(-100%);
+	}
 }
