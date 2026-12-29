@@ -5,5 +5,7 @@
 		"source.organizeImports.biome": "always",
 		"source.fixAll.biome": "always"
 	},
-	"cSpell.words": ["datasource", "gympline", "treeify", "Uuid"]
+	"cSpell.words": ["datasource", "gympline", "treeify", "Uuid"],
+	"js/ts.suggest.autoImports": true,
+	"js/ts.preferences.includePackageJsonAutoImports": "on"
 }

@@ -1,9 +1,8 @@
+import { RegisterRequestSchema, RegisterResponseSchema } from "@gympline/contracts";
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import type { RegisterUser } from "@/application/use-case/auth/register-user.js";
 import { paths } from "@/infra/config/path.js";
-import { RegisterRequestSchema } from "../dto/register-request.js";
-import { RegisterResponseSchema } from "../dto/register-response.js";
 
 export class RegisterRoute {
 	constructor(
