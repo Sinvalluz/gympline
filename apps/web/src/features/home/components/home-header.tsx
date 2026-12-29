@@ -37,7 +37,7 @@ export default function HomeHeader() {
 						<AppButton variant={"secondary"}>Login</AppButton>
 					</Link>
 
-					<Link href={paths.auth.signUp.path}>
+					<Link href={paths.auth.register.path}>
 						<AppButton>Cadastro</AppButton>
 					</Link>
 				</div>

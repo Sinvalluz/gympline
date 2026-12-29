@@ -4,10 +4,10 @@ export const paths = {
 		getHref: () => "/",
 	},
 	auth: {
-		signUp: {
-			path: "/signup",
+		register: {
+			path: "/register",
 			getHref: (redirectTo?: string | null | undefined) =>
-				`/signup${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
+				`/register${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
 		},
 		signIn: {
 			path: "/auth/signin",

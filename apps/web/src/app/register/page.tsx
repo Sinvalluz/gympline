@@ -4,9 +4,9 @@ import AuthHeader from "@/components/shared/auth/auth-header";
 import GymplineLogo from "@/components/shared/gympline-logo";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { paths } from "@/config/path";
-import SignUpForm from "@/features/sign-up/components/sign-up-form";
+import { RegisterForm } from "@/features/register";
 
-export default function SignUp() {
+export default function Register() {
 	return (
 		<AuthLayout>
 			<section className="hidden lg:flex justify-center items-center flex-1 h-full">
@@ -19,7 +19,7 @@ export default function SignUp() {
 							title="Crie sua conta agora!"
 							description="Comece a registrar seus treinos, acompanhar suas cargas e visualizar sua evolução."
 						/>
-						<SignUpForm />
+						<RegisterForm />
 						<p className="text-end text-foreground text-sm">
 							Já tem uma conta?{" "}
 							<Link

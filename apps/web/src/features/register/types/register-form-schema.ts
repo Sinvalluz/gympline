@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const SignUpFormSchema = z
+export const RegisterFormSchema = z
 	.object({
 		name: z.string().min(1, "O nome é obrigatório.").max(49, "O nome deve ter no máximo 50 caracteres."),
 		email: z.email("Digite um e-mail válido.").max(99, "O e-mail deve ter no máximo 100 caracteres."),

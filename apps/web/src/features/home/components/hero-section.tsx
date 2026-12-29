@@ -18,7 +18,7 @@ export default function HeroSection() {
 					asChild
 					className="w-max"
 				>
-					<Link href={paths.auth.signUp.path}>Começar gratuitamente</Link>
+					<Link href={paths.auth.register.path}>Começar gratuitamente</Link>
 				</AppButton>
 			</div>
 			<div className="w-full border border-border h-100 lg:h-175 flex items-center justify-center text-4xl lg:text-6xl text-center rounded-4xl animate-up font-bold">

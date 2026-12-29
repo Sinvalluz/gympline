@@ -11,14 +11,14 @@ import AuthInputGroup from "@/components/shared/auth/auth-input-group";
 import { Spinner } from "@/components/ui/spinner";
 import { paths } from "@/config/path";
 import type { ResponseError } from "@/types/response-error";
-import SignUpRequest from "../services/sign-up-request";
-import type { SignUpFormData } from "../types/sign-up-form-data";
-import { SignUpFormSchema } from "../types/sign-up-form-schema";
+import PostRegister from "../services/post-register";
+import type { RegisterFormData } from "../types/register-form-data";
+import { RegisterFormSchema } from "../types/register-form-schema";
 
-export default function SignUpForm() {
+export default function RegisterForm() {
 	const router = useRouter();
-	const form = useForm<SignUpFormData>({
-		resolver: zodResolver(SignUpFormSchema),
+	const form = useForm<RegisterFormData>({
+		resolver: zodResolver(RegisterFormSchema),
 		defaultValues: {
 			name: "",
 			email: "",
@@ -28,7 +28,7 @@ export default function SignUpForm() {
 	});
 
 	const registering = useMutation({
-		mutationFn: SignUpRequest,
+		mutationFn: PostRegister,
 		onSuccess: () => {
 			router.push(paths.dashboard.getHref());
 		},
@@ -45,7 +45,7 @@ export default function SignUpForm() {
 		},
 	});
 
-	function onSubmit(data: SignUpFormData) {
+	function onSubmit(data: RegisterFormData) {
 		registering.mutate(data);
 		form.reset();
 	}
