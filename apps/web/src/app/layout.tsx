@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 import AppProvider from "@/providers/app-provider";
 
 const inter = Inter({
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 		>
 			<body className="min-h-full flex flex-col">
 				<AppProvider>{children}</AppProvider>
+				<Toaster />
 			</body>
 		</html>
 	);

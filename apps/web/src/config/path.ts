@@ -5,9 +5,9 @@ export const paths = {
 	},
 	auth: {
 		signUp: {
-			path: "/auth/signup",
+			path: "/signup",
 			getHref: (redirectTo?: string | null | undefined) =>
-				`/auth/signup${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
+				`/signup${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
 		},
 		signIn: {
 			path: "/auth/signin",

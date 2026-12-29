@@ -37,7 +37,7 @@ export default function HomeSidebar() {
 					</HomeSidebarLink>
 
 					<HomeSidebarLink
-						href={paths.auth.signIn.path}
+						href={paths.auth.signUp.path}
 						variant={"default"}
 					>
 						Cadastro
