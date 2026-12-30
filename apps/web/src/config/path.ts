@@ -3,17 +3,15 @@ export const paths = {
 		path: "/",
 		getHref: () => "/",
 	},
-	auth: {
-		register: {
-			path: "/register",
-			getHref: (redirectTo?: string | null | undefined) =>
-				`/register${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
-		},
-		signIn: {
-			path: "/auth/signin",
-			getHref: (redirectTo?: string | null | undefined) =>
-				`/auth/signin${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
-		},
+	register: {
+		path: "/register",
+		getHref: (redirectTo?: string | null | undefined) =>
+			`/register${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
+	},
+	login: {
+		path: "/login",
+		getHref: (redirectTo?: string | null | undefined) =>
+			`/login${redirectTo ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ""}`,
 	},
 	dashboard: {
 		path: "/dashboard",

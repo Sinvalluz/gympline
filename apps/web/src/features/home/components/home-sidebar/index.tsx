@@ -30,14 +30,14 @@ export default function HomeSidebar() {
 
 					<div className="bg-border h-0.5 w-full"></div>
 					<HomeSidebarLink
-						href={paths.auth.signIn.path}
+						href={paths.login.path}
 						variant={"secondary"}
 					>
 						Login
 					</HomeSidebarLink>
 
 					<HomeSidebarLink
-						href={paths.auth.register.path}
+						href={paths.register.path}
 						variant={"default"}
 					>
 						Cadastro

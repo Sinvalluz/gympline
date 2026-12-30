@@ -1,9 +1,8 @@
+import { LoginRequestSchema, LoginResponseSchema } from "@gympline/contracts";
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import type { LoginUser } from "@/application/use-case/auth/login-user.js";
 import { paths } from "@/infra/config/path.js";
-import { LoginRequestSchema } from "../dto/login-request.js";
-import { LoginResponseSchema } from "../dto/login-response.js";
 
 export class LoginRoute {
 	constructor(
