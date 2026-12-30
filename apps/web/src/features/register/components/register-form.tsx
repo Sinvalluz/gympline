@@ -1,5 +1,6 @@
 "use client";
 
+import type { ResponseError } from "@gympline/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import type { AxiosError } from "axios";
@@ -10,7 +11,6 @@ import AppButton from "@/components/shared/app-button";
 import AuthInputGroup from "@/components/shared/auth/auth-input-group";
 import { Spinner } from "@/components/ui/spinner";
 import { paths } from "@/config/path";
-import type { ResponseError } from "@/types/response-error";
 import PostRegister from "../services/post-register";
 import type { RegisterFormData } from "../types/register-form-data";
 import { RegisterFormSchema } from "../types/register-form-schema";

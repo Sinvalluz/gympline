@@ -1,6 +1,7 @@
 import fastifyCookie from "@fastify/cookie";
 import { fastifyCors } from "@fastify/cors";
 import fastifySwagger from "@fastify/swagger";
+import type { ResponseError } from "@gympline/contracts";
 import ScalarApiReference from "@scalar/fastify-api-reference";
 import fastify, { type FastifyError } from "fastify";
 import {
@@ -9,7 +10,8 @@ import {
 	validatorCompiler,
 	type ZodTypeProvider,
 } from "fastify-type-provider-zod";
-import { ZodError } from "zod";
+import z, { ZodError } from "zod";
+import { pt } from "zod/locales";
 import AppError from "./application/erros/app-error.js";
 import { env } from "./infra/config/env.js";
 import equipmentPlugin from "./infra/http/plugins/equipment-plugin.js";
@@ -23,6 +25,7 @@ import { RegisterPlugin } from "./infra/http/plugins/register-plugin.js";
 
 async function main() {
 	const app = fastify().withTypeProvider<ZodTypeProvider>();
+	z.config(pt());
 
 	app.setValidatorCompiler(validatorCompiler);
 	app.setSerializerCompiler(serializerCompiler);
@@ -42,30 +45,26 @@ async function main() {
 		if (error instanceof AppError) {
 			return reply.code(error.statusCode).send({
 				error: { code: error.code, message: error.message },
-			});
+			} satisfies ResponseError);
 		}
 
-		if (error instanceof ZodError) {
+		if (error instanceof ZodError || error.code?.startsWith("FST_")) {
 			return reply.code(400).send({
-				message: "Erro de validação",
-				errors: error.issues.map((issue) => ({
-					field: issue.path.join("."),
-					message: issue.message,
-				})),
-			});
-		}
-
-		if (error.code?.startsWith("FST_")) {
-			return reply.code(400).send({
-				message: error.message,
-			});
+				error: {
+					code: "VALIDATION_ERROR",
+					message: error.message,
+				},
+			} satisfies ResponseError);
 		}
 
 		console.error(error);
 
 		return reply.code(500).send({
-			message: "Erro interno do servidor",
-		});
+			error: {
+				code: "INTERNAL_SERVER_ERROR",
+				message: "Erro interno do servidor",
+			},
+		} satisfies ResponseError);
 	});
 
 	// Config Swagger (Documentação da API)
