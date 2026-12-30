@@ -1,6 +1,6 @@
-import type { RegisterRequest, RegisterResponse } from "@gympline/contracts";
+import type { RegisterRequestDto, RegisterResponseDto } from "@gympline/contracts";
 import { api } from "@/lib/api-client";
 
-export default async function PostRegister(data: RegisterRequest) {
-	return await api.post<RegisterResponse>("/auth/register", data);
+export default async function PostRegister(data: RegisterRequestDto) {
+	return await api.post<RegisterResponseDto>("/auth/register", data);
 }

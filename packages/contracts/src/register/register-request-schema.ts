@@ -13,5 +13,3 @@ export const RegisterRequestSchema = z.object({
 			"A senha deve conter pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial.",
 		),
 });
-
-export type RegisterRequest = z.infer<typeof RegisterRequestSchema>;
