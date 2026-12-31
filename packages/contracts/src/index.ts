@@ -7,6 +7,8 @@ import { RegisterRequestSchema } from "./register/register-request-schema.js";
 import type { RegisterResponseDto } from "./register/register-response-dto.js";
 import { RegisterResponseSchema } from "./register/register-response-schema.js";
 import type { ResponseError } from "./response-erro.js";
+import type { UserResponseDto } from "./user/user-response-dto.js";
+import { UserResponseSchema } from "./user/user-response-schema.js";
 
 export {
 	type LoginRequestDto,
@@ -18,4 +20,6 @@ export {
 	type RegisterResponseDto,
 	RegisterResponseSchema,
 	type ResponseError,
+	type UserResponseDto,
+	UserResponseSchema,
 };
