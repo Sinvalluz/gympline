@@ -27,16 +27,15 @@ export default function LoginForm() {
 
 	const loginMutate = useMutation({
 		mutationFn: authenticateUser,
-		onSuccess: (data) => {
+		onSuccess: () => {
 			router.push(paths.dashboard.getHref());
-			toast.success(data.data.message);
 		},
 		onError: (error: AxiosError<ResponseError>) => {
 			console.error(error);
 			toast.error(
 				error.response
 					? error.response?.data.error.message
-					: "Erro ao tentar fazer o cadastro. Tente novamente mais tarde.",
+					: "Erro ao tentar fazer o login. Tente novamente mais tarde.",
 				{
 					position: "bottom-right",
 				},
@@ -74,7 +73,7 @@ export default function LoginForm() {
 				type="submit"
 				className="h-13"
 			>
-				{loginMutate.isPending ? <Spinner /> : "Criar conta"}
+				{loginMutate.isPending ? <Spinner /> : "Entrar na conta"}
 			</AppButton>
 		</form>
 	);
